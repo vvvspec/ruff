@@ -567,6 +567,20 @@ impl SemanticSyntaxChecker {
         }
     }
 
+    fn check_interpolated_string_elements<'a, Ctx: SemanticSyntaxContext>(
+        elements: impl Iterator<Item = &'a ast::InterpolatedStringElement>,
+        ctx: &Ctx,
+    ) {
+        for element in elements {
+            if let ast::InterpolatedStringElement::Interpolation(element) = element {
+                Self::invalid_star_expression(&element.expression, ctx);
+                if let Some(format_spec) = &element.format_spec {
+                    Self::check_interpolated_string_elements(format_spec.elements.iter(), ctx);
+                }
+            }
+        }
+    }
+
     fn multiple_star_expression<Ctx: SemanticSyntaxContext>(
         ctx: &Ctx,
         expr_ctx: ExprContext,
@@ -1109,6 +1123,39 @@ impl SemanticSyntaxChecker {
             }
             Expr::Call(ast::ExprCall { arguments, .. }) => {
                 Self::duplicate_keyword_args(arguments, ctx);
+            }
+            Expr::FString(ast::ExprFString { value, .. }) => {
+                // test_err f_string_single_starred_expr
+                // f"{*[]}"
+                // f"{*x}"
+                // f"{*x!r}"
+                // f"{*x:10}"
+                // f"{*x=}"
+                // f"{x:{*y}}"
+                // f"{x:{y:{*z}}}"
+                // f"{*x}" f"{*y}"
+                // f"{f'{*x}'}"
+
+                // test_ok f_string_starred_expr_in_container
+                // f"{*x,}"
+                // f"{(*x,)}"
+                // f"{[*x]}"
+                // f"{ {*x} }"
+                // f"{fn(*x)}"
+                // f"{a[*x]}"
+                Self::check_interpolated_string_elements(value.elements(), ctx);
+            }
+            Expr::TString(ast::ExprTString { value, .. }) => {
+                // test_err t_string_single_starred_expr
+                // # parse_options: {"target-version": "3.14"}
+                // t"{*x}"
+                // t"{x:{*y}}"
+
+                // test_ok t_string_starred_expr_in_container
+                // # parse_options: {"target-version": "3.14"}
+                // t"{*x,}"
+                // t"{(*x,)}"
+                Self::check_interpolated_string_elements(value.elements(), ctx);
             }
             _ => {}
         }

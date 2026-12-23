@@ -1,0 +1,741 @@
+---
+source: crates/ruff_python_parser/tests/fixtures.rs
+input_file: crates/ruff_python_parser/resources/inline/err/f_string_single_starred_expr.py
+---
+## AST
+
+```
+Module(
+    ModModule {
+        node_index: NodeIndex(None),
+        range: 0..104,
+        body: [
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 0..8,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 0..8,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 0..8,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 2..7,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Starred(
+                                                        ExprStarred {
+                                                            node_index: NodeIndex(None),
+                                                            range: 3..6,
+                                                            value: List(
+                                                                ExprList {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 4..6,
+                                                                    elts: [],
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: None,
+                                                    format_spec: None,
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 9..16,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 9..16,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 9..16,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 11..15,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Starred(
+                                                        ExprStarred {
+                                                            node_index: NodeIndex(None),
+                                                            range: 12..14,
+                                                            value: Name(
+                                                                ExprName {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 13..14,
+                                                                    id: Name("x"),
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: None,
+                                                    format_spec: None,
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 17..26,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 17..26,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 17..26,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 19..25,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Starred(
+                                                        ExprStarred {
+                                                            node_index: NodeIndex(None),
+                                                            range: 20..22,
+                                                            value: Name(
+                                                                ExprName {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 21..22,
+                                                                    id: Name("x"),
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: Repr,
+                                                    format_spec: None,
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 27..37,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 27..37,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 27..37,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 29..36,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Starred(
+                                                        ExprStarred {
+                                                            node_index: NodeIndex(None),
+                                                            range: 30..32,
+                                                            value: Name(
+                                                                ExprName {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 31..32,
+                                                                    id: Name("x"),
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: None,
+                                                    format_spec: Some(
+                                                        InterpolatedStringFormatSpec {
+                                                            range: 33..35,
+                                                            node_index: NodeIndex(None),
+                                                            elements: [
+                                                                Literal(
+                                                                    InterpolatedStringLiteralElement {
+                                                                        range: 33..35,
+                                                                        node_index: NodeIndex(None),
+                                                                        value: "10",
+                                                                    },
+                                                                ),
+                                                            ],
+                                                        },
+                                                    ),
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 38..46,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 38..46,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 38..46,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 40..45,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Starred(
+                                                        ExprStarred {
+                                                            node_index: NodeIndex(None),
+                                                            range: 41..43,
+                                                            value: Name(
+                                                                ExprName {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 42..43,
+                                                                    id: Name("x"),
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: Some(
+                                                        DebugText {
+                                                            leading: "",
+                                                            expression: "*x",
+                                                            trailing: "=",
+                                                        },
+                                                    ),
+                                                    conversion: None,
+                                                    format_spec: None,
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 47..58,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 47..58,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 47..58,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 49..57,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Name(
+                                                        ExprName {
+                                                            node_index: NodeIndex(None),
+                                                            range: 50..51,
+                                                            id: Name("x"),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: None,
+                                                    format_spec: Some(
+                                                        InterpolatedStringFormatSpec {
+                                                            range: 52..56,
+                                                            node_index: NodeIndex(None),
+                                                            elements: [
+                                                                Interpolation(
+                                                                    InterpolatedElement {
+                                                                        range: 52..56,
+                                                                        node_index: NodeIndex(None),
+                                                                        expression: Starred(
+                                                                            ExprStarred {
+                                                                                node_index: NodeIndex(None),
+                                                                                range: 53..55,
+                                                                                value: Name(
+                                                                                    ExprName {
+                                                                                        node_index: NodeIndex(None),
+                                                                                        range: 54..55,
+                                                                                        id: Name("y"),
+                                                                                        ctx: Load,
+                                                                                    },
+                                                                                ),
+                                                                                ctx: Load,
+                                                                            },
+                                                                        ),
+                                                                        debug_text: None,
+                                                                        conversion: None,
+                                                                        format_spec: None,
+                                                                    },
+                                                                ),
+                                                            ],
+                                                        },
+                                                    ),
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 59..74,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 59..74,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 59..74,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 61..73,
+                                                    node_index: NodeIndex(None),
+                                                    expression: Name(
+                                                        ExprName {
+                                                            node_index: NodeIndex(None),
+                                                            range: 62..63,
+                                                            id: Name("x"),
+                                                            ctx: Load,
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: None,
+                                                    format_spec: Some(
+                                                        InterpolatedStringFormatSpec {
+                                                            range: 64..72,
+                                                            node_index: NodeIndex(None),
+                                                            elements: [
+                                                                Interpolation(
+                                                                    InterpolatedElement {
+                                                                        range: 64..72,
+                                                                        node_index: NodeIndex(None),
+                                                                        expression: Name(
+                                                                            ExprName {
+                                                                                node_index: NodeIndex(None),
+                                                                                range: 65..66,
+                                                                                id: Name("y"),
+                                                                                ctx: Load,
+                                                                            },
+                                                                        ),
+                                                                        debug_text: None,
+                                                                        conversion: None,
+                                                                        format_spec: Some(
+                                                                            InterpolatedStringFormatSpec {
+                                                                                range: 67..71,
+                                                                                node_index: NodeIndex(None),
+                                                                                elements: [
+                                                                                    Interpolation(
+                                                                                        InterpolatedElement {
+                                                                                            range: 67..71,
+                                                                                            node_index: NodeIndex(None),
+                                                                                            expression: Starred(
+                                                                                                ExprStarred {
+                                                                                                    node_index: NodeIndex(None),
+                                                                                                    range: 68..70,
+                                                                                                    value: Name(
+                                                                                                        ExprName {
+                                                                                                            node_index: NodeIndex(None),
+                                                                                                            range: 69..70,
+                                                                                                            id: Name("z"),
+                                                                                                            ctx: Load,
+                                                                                                        },
+                                                                                                    ),
+                                                                                                    ctx: Load,
+                                                                                                },
+                                                                                            ),
+                                                                                            debug_text: None,
+                                                                                            conversion: None,
+                                                                                            format_spec: None,
+                                                                                        },
+                                                                                    ),
+                                                                                ],
+                                                                            },
+                                                                        ),
+                                                                    },
+                                                                ),
+                                                            ],
+                                                        },
+                                                    ),
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 75..90,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 75..90,
+                            value: FStringValue {
+                                inner: Concatenated(
+                                    [
+                                        FString(
+                                            FString {
+                                                range: 75..82,
+                                                node_index: NodeIndex(None),
+                                                elements: [
+                                                    Interpolation(
+                                                        InterpolatedElement {
+                                                            range: 77..81,
+                                                            node_index: NodeIndex(None),
+                                                            expression: Starred(
+                                                                ExprStarred {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 78..80,
+                                                                    value: Name(
+                                                                        ExprName {
+                                                                            node_index: NodeIndex(None),
+                                                                            range: 79..80,
+                                                                            id: Name("x"),
+                                                                            ctx: Load,
+                                                                        },
+                                                                    ),
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            debug_text: None,
+                                                            conversion: None,
+                                                            format_spec: None,
+                                                        },
+                                                    ),
+                                                ],
+                                                flags: FStringFlags {
+                                                    quote_style: Double,
+                                                    prefix: Regular,
+                                                    triple_quoted: false,
+                                                    unclosed: false,
+                                                },
+                                            },
+                                        ),
+                                        FString(
+                                            FString {
+                                                range: 83..90,
+                                                node_index: NodeIndex(None),
+                                                elements: [
+                                                    Interpolation(
+                                                        InterpolatedElement {
+                                                            range: 85..89,
+                                                            node_index: NodeIndex(None),
+                                                            expression: Starred(
+                                                                ExprStarred {
+                                                                    node_index: NodeIndex(None),
+                                                                    range: 86..88,
+                                                                    value: Name(
+                                                                        ExprName {
+                                                                            node_index: NodeIndex(None),
+                                                                            range: 87..88,
+                                                                            id: Name("y"),
+                                                                            ctx: Load,
+                                                                        },
+                                                                    ),
+                                                                    ctx: Load,
+                                                                },
+                                                            ),
+                                                            debug_text: None,
+                                                            conversion: None,
+                                                            format_spec: None,
+                                                        },
+                                                    ),
+                                                ],
+                                                flags: FStringFlags {
+                                                    quote_style: Double,
+                                                    prefix: Regular,
+                                                    triple_quoted: false,
+                                                    unclosed: false,
+                                                },
+                                            },
+                                        ),
+                                    ],
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+            Expr(
+                StmtExpr {
+                    node_index: NodeIndex(None),
+                    range: 91..103,
+                    value: FString(
+                        ExprFString {
+                            node_index: NodeIndex(None),
+                            range: 91..103,
+                            value: FStringValue {
+                                inner: Single(
+                                    FString {
+                                        range: 91..103,
+                                        node_index: NodeIndex(None),
+                                        elements: [
+                                            Interpolation(
+                                                InterpolatedElement {
+                                                    range: 93..102,
+                                                    node_index: NodeIndex(None),
+                                                    expression: FString(
+                                                        ExprFString {
+                                                            node_index: NodeIndex(None),
+                                                            range: 94..101,
+                                                            value: FStringValue {
+                                                                inner: Single(
+                                                                    FString {
+                                                                        range: 94..101,
+                                                                        node_index: NodeIndex(None),
+                                                                        elements: [
+                                                                            Interpolation(
+                                                                                InterpolatedElement {
+                                                                                    range: 96..100,
+                                                                                    node_index: NodeIndex(None),
+                                                                                    expression: Starred(
+                                                                                        ExprStarred {
+                                                                                            node_index: NodeIndex(None),
+                                                                                            range: 97..99,
+                                                                                            value: Name(
+                                                                                                ExprName {
+                                                                                                    node_index: NodeIndex(None),
+                                                                                                    range: 98..99,
+                                                                                                    id: Name("x"),
+                                                                                                    ctx: Load,
+                                                                                                },
+                                                                                            ),
+                                                                                            ctx: Load,
+                                                                                        },
+                                                                                    ),
+                                                                                    debug_text: None,
+                                                                                    conversion: None,
+                                                                                    format_spec: None,
+                                                                                },
+                                                                            ),
+                                                                        ],
+                                                                        flags: FStringFlags {
+                                                                            quote_style: Single,
+                                                                            prefix: Regular,
+                                                                            triple_quoted: false,
+                                                                            unclosed: false,
+                                                                        },
+                                                                    },
+                                                                ),
+                                                            },
+                                                        },
+                                                    ),
+                                                    debug_text: None,
+                                                    conversion: None,
+                                                    format_spec: None,
+                                                },
+                                            ),
+                                        ],
+                                        flags: FStringFlags {
+                                            quote_style: Double,
+                                            prefix: Regular,
+                                            triple_quoted: false,
+                                            unclosed: false,
+                                        },
+                                    },
+                                ),
+                            },
+                        },
+                    ),
+                },
+            ),
+        ],
+    },
+)
+```
+## Semantic Syntax Errors
+
+  |
+1 | f"{*[]}"
+  |    ^^^ Syntax Error: Starred expression cannot be used here
+2 | f"{*x}"
+3 | f"{*x!r}"
+  |
+
+
+  |
+1 | f"{*[]}"
+2 | f"{*x}"
+  |    ^^ Syntax Error: Starred expression cannot be used here
+3 | f"{*x!r}"
+4 | f"{*x:10}"
+  |
+
+
+  |
+1 | f"{*[]}"
+2 | f"{*x}"
+3 | f"{*x!r}"
+  |    ^^ Syntax Error: Starred expression cannot be used here
+4 | f"{*x:10}"
+5 | f"{*x=}"
+  |
+
+
+  |
+2 | f"{*x}"
+3 | f"{*x!r}"
+4 | f"{*x:10}"
+  |    ^^ Syntax Error: Starred expression cannot be used here
+5 | f"{*x=}"
+6 | f"{x:{*y}}"
+  |
+
+
+  |
+3 | f"{*x!r}"
+4 | f"{*x:10}"
+5 | f"{*x=}"
+  |    ^^ Syntax Error: Starred expression cannot be used here
+6 | f"{x:{*y}}"
+7 | f"{x:{y:{*z}}}"
+  |
+
+
+  |
+4 | f"{*x:10}"
+5 | f"{*x=}"
+6 | f"{x:{*y}}"
+  |       ^^ Syntax Error: Starred expression cannot be used here
+7 | f"{x:{y:{*z}}}"
+8 | f"{*x}" f"{*y}"
+  |
+
+
+  |
+5 | f"{*x=}"
+6 | f"{x:{*y}}"
+7 | f"{x:{y:{*z}}}"
+  |          ^^ Syntax Error: Starred expression cannot be used here
+8 | f"{*x}" f"{*y}"
+9 | f"{f'{*x}'}"
+  |
+
+
+  |
+6 | f"{x:{*y}}"
+7 | f"{x:{y:{*z}}}"
+8 | f"{*x}" f"{*y}"
+  |    ^^ Syntax Error: Starred expression cannot be used here
+9 | f"{f'{*x}'}"
+  |
+
+
+  |
+6 | f"{x:{*y}}"
+7 | f"{x:{y:{*z}}}"
+8 | f"{*x}" f"{*y}"
+  |            ^^ Syntax Error: Starred expression cannot be used here
+9 | f"{f'{*x}'}"
+  |
+
+
+  |
+7 | f"{x:{y:{*z}}}"
+8 | f"{*x}" f"{*y}"
+9 | f"{f'{*x}'}"
+  |       ^^ Syntax Error: Starred expression cannot be used here
